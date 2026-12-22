@@ -1,8 +1,6 @@
 const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d");
+const world = new World(canvas);
 
-const pepe = new Character();
-
-pepe.image.onload = function () {
-    ctx.drawImage(pepe.image, pepe.x, pepe.y, pepe.width, pepe.height);
+world.character.image.onload = function () {
+    world.draw();
 };
