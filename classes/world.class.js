@@ -27,6 +27,23 @@ class World {
      */
     constructor(canvas) {
         this.ctx = canvas.getContext("2d");
+        this.addSecondBackground();
+    }
+
+    /**
+     * Adds the second background section after the first one.
+     * @returns {void}
+     */
+    addSecondBackground() {
+        const firstBackground = this.backgroundObjects[0];
+        const nextX = firstBackground.x + firstBackground.width;
+
+        this.backgroundObjects.push(
+            new BackgroundObject("assets/img/5_background/layers/air.png", nextX),
+            new BackgroundObject("assets/img/5_background/layers/3_third_layer/2.png", nextX),
+            new BackgroundObject("assets/img/5_background/layers/2_second_layer/2.png", nextX),
+            new BackgroundObject("assets/img/5_background/layers/1_first_layer/2.png", nextX)
+        );
     }
 
     /**
