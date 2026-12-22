@@ -6,6 +6,9 @@
 /dokus/
 /AGENTS.md
 
+# Generated JSDoc
+/docs/
+
 # Editors and operating systems
 .vscode/
 .idea/

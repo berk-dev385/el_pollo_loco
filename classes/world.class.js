@@ -6,7 +6,10 @@ class World {
     cloud = new Cloud();
     /** @type {CanvasRenderingContext2D | null} */
     ctx;
-    /** @type {number | null} ID of the most recently requested frame. */
+    /**
+     * ID of the most recently requested frame.
+     * @type {number | null}
+     */
     frameId = null;
 
     /**
