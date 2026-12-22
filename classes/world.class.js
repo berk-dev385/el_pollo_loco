@@ -1,6 +1,8 @@
 class World {
 
     character = new Character();
+    chicken = new Chicken();
+    cloud = new Cloud();
     ctx;
     frameId = null;
 
@@ -10,14 +12,19 @@ class World {
 
     draw() {
         this.ctx.clearRect(0, 0, this.ctx.canvas.width, this.ctx.canvas.height);
-        this.ctx.drawImage(
-            this.character.image,
-            this.character.x,
-            this.character.y,
-            this.character.width,
-            this.character.height
-        );
+        this.drawObject(this.cloud);
+        this.drawObject(this.character);
+        this.drawObject(this.chicken);
+    }
 
+    drawObject(object) {
+        this.ctx.drawImage(
+            object.image,
+            object.x,
+            object.y,
+            object.width,
+            object.height
+        );
     }
 
     startLoop() {
