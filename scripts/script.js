@@ -3,6 +3,10 @@ const world = new World(canvas);
 
 let loadedImages = 0;
 
+/**
+ * Counts successful image loads and draws the preview when the third image loads.
+ * @returns {void}
+ */
 function checkLoadedImages() {
     loadedImages++;
 

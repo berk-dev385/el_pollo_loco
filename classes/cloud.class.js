@@ -1,9 +1,11 @@
+/** Represents the cloud layer behind the characters. */
 class Cloud extends MovableObject {
     x = 0;
     y = 0;
     width = 720;
     height = 405;
 
+    /** Starts loading the cloud image. */
     constructor() {
         super();
         this.image = new Image();
