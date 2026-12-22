@@ -4,6 +4,15 @@ class World {
     character = new Character();
     chicken = new Chicken();
     cloud = new Cloud();
+
+    /** @type {BackgroundObject[]} */
+    backgroundObjects = [
+        new BackgroundObject("assets/img/5_background/layers/air.png", 0),
+        new BackgroundObject("assets/img/5_background/layers/3_third_layer/1.png", 0),
+        new BackgroundObject("assets/img/5_background/layers/2_second_layer/1.png", 0),
+        new BackgroundObject("assets/img/5_background/layers/1_first_layer/1.png", 0)
+    ];
+
     /** @type {CanvasRenderingContext2D | null} */
     ctx;
     /**
@@ -26,7 +35,15 @@ class World {
      */
     draw() {
         this.ctx.clearRect(0, 0, this.ctx.canvas.width, this.ctx.canvas.height);
-        this.drawObject(this.cloud);
+
+        this.backgroundObjects.forEach((background, index) => {
+            this.drawObject(background);
+
+            if (index === 0) {
+                this.drawObject(this.cloud);
+            }
+        });
+
         this.drawObject(this.character);
         this.drawObject(this.chicken);
     }
