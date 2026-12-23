@@ -1,6 +1,13 @@
 const canvas = document.getElementById("canvas");
 const world = new World(canvas);
-const totalImages = 3 + world.backgroundObjects.length;
+
+const gameObjects = [world.character].concat(
+    world.level.enemies,
+    world.level.clouds,
+    world.level.backgroundObjects
+);
+
+const totalImages = gameObjects.length;
 
 let loadedImages = 0;
 
@@ -16,12 +23,8 @@ function checkLoadedImages() {
     }
 }
 
-world.character.image.onload = checkLoadedImages;
-world.chicken.image.onload = checkLoadedImages;
-world.cloud.image.onload = checkLoadedImages;
-
-world.backgroundObjects.forEach((background) => {
-    background.image.onload = checkLoadedImages;
+gameObjects.forEach((object) => {
+    object.image.onload = checkLoadedImages;
 });
 
 /**

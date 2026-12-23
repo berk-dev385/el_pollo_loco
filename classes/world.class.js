@@ -2,19 +2,11 @@
 class World {
 
     character = new Character();
-    chicken = new Chicken();
-    cloud = new Cloud();
-
-    /** @type {BackgroundObject[]} */
-    backgroundObjects = [
-        new BackgroundObject("assets/img/5_background/layers/air.png", 0),
-        new BackgroundObject("assets/img/5_background/layers/3_third_layer/1.png", 0),
-        new BackgroundObject("assets/img/5_background/layers/2_second_layer/1.png", 0),
-        new BackgroundObject("assets/img/5_background/layers/1_first_layer/1.png", 0)
-    ];
+    level = createLevel1();
 
     /** @type {CanvasRenderingContext2D | null} */
     ctx;
+
     /**
      * ID of the most recently requested frame.
      * @type {number | null}
@@ -27,23 +19,6 @@ class World {
      */
     constructor(canvas) {
         this.ctx = canvas.getContext("2d");
-        this.addSecondBackground();
-    }
-
-    /**
-     * Adds the second background section after the first one.
-     * @returns {void}
-     */
-    addSecondBackground() {
-        const firstBackground = this.backgroundObjects[0];
-        const nextX = firstBackground.x + firstBackground.width;
-
-        this.backgroundObjects.push(
-            new BackgroundObject("assets/img/5_background/layers/air.png", nextX),
-            new BackgroundObject("assets/img/5_background/layers/3_third_layer/2.png", nextX),
-            new BackgroundObject("assets/img/5_background/layers/2_second_layer/2.png", nextX),
-            new BackgroundObject("assets/img/5_background/layers/1_first_layer/2.png", nextX)
-        );
     }
 
     /**
@@ -53,16 +28,16 @@ class World {
     draw() {
         this.ctx.clearRect(0, 0, this.ctx.canvas.width, this.ctx.canvas.height);
 
-        this.backgroundObjects.forEach((background, index) => {
+        this.level.backgroundObjects.forEach((background, index) => {
             this.drawObject(background);
 
             if (index === 0) {
-                this.drawObject(this.cloud);
+                this.level.clouds.forEach((cloud) => this.drawObject(cloud));
             }
         });
 
         this.drawObject(this.character);
-        this.drawObject(this.chicken);
+        this.level.enemies.forEach((enemy) => this.drawObject(enemy));
     }
 
     /**
@@ -82,14 +57,13 @@ class World {
 
     /**
      * Requests a frame that redraws the scene and schedules the next frame.
-     * Each call from outside the loop starts a separate loop.
      * @returns {void}
      */
     startLoop() {
         this.frameId = requestAnimationFrame(() => {
             this.draw();
             this.startLoop();
-        })
+        });
     }
 
     /**
