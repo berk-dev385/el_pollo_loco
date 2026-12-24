@@ -61,6 +61,7 @@ class World {
      */
     startLoop() {
         this.frameId = requestAnimationFrame(() => {
+            this.level.clouds.forEach((cloud) => cloud.moveLeft());
             this.draw();
             this.startLoop();
         });
@@ -73,5 +74,6 @@ class World {
     stopLoop() {
         cancelAnimationFrame(this.frameId);
         this.frameId = null;
+        this.character.stopAnimation();
     }
 }

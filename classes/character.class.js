@@ -4,11 +4,44 @@ class Character extends MovableObject {
     y = 150;
     width = 150;
     height = 280;
+    animationIntervalId = null;
+    walkingImages = [
+        "assets/img/2_character_pepe/2_walk/W-21.png",
+        "assets/img/2_character_pepe/2_walk/W-22.png",
+        "assets/img/2_character_pepe/2_walk/W-23.png",
+        "assets/img/2_character_pepe/2_walk/W-24.png",
+        "assets/img/2_character_pepe/2_walk/W-25.png",
+        "assets/img/2_character_pepe/2_walk/W-26.png"
+    ];
 
     /** Starts loading the first idle frame for Pepe. */
     constructor() {
         super();
         this.image = new Image();
         this.image.src = "assets/img/2_character_pepe/1_idle/idle/I-1.png";
+        this.loadImages(this.walkingImages);
     }
+
+    /**
+    * Starts the walking animation timer.
+    * @returns {void}
+    */
+    startAnimation() {
+        if (this.animationIntervalId !== null) {
+            return;
+        }
+
+        this.animationIntervalId = setInterval(() => {
+            this.playAnimation(this.walkingImages);
+        }, 100);
+    }
+    /**
+    * Stops the animation timer and resets its ID.
+    * @returns {void}
+    */
+    stopAnimation() {
+        clearInterval(this.animationIntervalId);
+        this.animationIntervalId = null;
+    }
+
 }

@@ -11,4 +11,8 @@ class Cloud extends MovableObject {
         this.image = new Image();
         this.image.src = "assets/img/5_background/layers/4_clouds/1.png";
     }
+    /** Moves the cloud slightly to the left. */
+    moveLeft() {
+        this.x -= 0.15;
+    }
 }

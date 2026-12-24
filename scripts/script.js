@@ -28,7 +28,7 @@ gameObjects.forEach((object) => {
 });
 
 /**
- * Starts the rendering loop of the game world.
+ * Starts the rendering loop and character animation.
  * @returns {void}
  */
 function startGame() {
@@ -38,4 +38,5 @@ function startGame() {
 
     document.getElementById("startButton").hidden = true;
     world.startLoop();
+    world.character.startAnimation();
 }
