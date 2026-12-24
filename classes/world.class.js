@@ -3,6 +3,7 @@ class World {
 
     character = new Character();
     level = createLevel1();
+    keyboard = new Keyboard();
 
     /** @type {CanvasRenderingContext2D | null} */
     ctx;
@@ -41,18 +42,23 @@ class World {
     }
 
     /**
-     * Draws a loaded image at the object's position and size.
+     * Draws an object in its current direction.
      * @param {MovableObject} object - Scene object to draw.
      * @returns {void}
      */
     drawObject(object) {
-        this.ctx.drawImage(
-            object.image,
-            object.x,
-            object.y,
-            object.width,
-            object.height
-        );
+        let drawX = object.x;
+
+        if (object.otherDirection) {
+            this.ctx.save();
+            this.ctx.translate(object.x + object.width, 0);
+            this.ctx.scale(-1, 1);
+            drawX = 0;
+        }
+
+        this.ctx.drawImage(object.image, drawX, object.y, object.width, object.height);
+
+        if (object.otherDirection) this.ctx.restore();
     }
 
     /**
@@ -62,6 +68,12 @@ class World {
     startLoop() {
         this.frameId = requestAnimationFrame(() => {
             this.level.clouds.forEach((cloud) => cloud.moveLeft());
+            if (this.keyboard.right) {
+                this.character.moveRight();
+            }
+            if (this.keyboard.left) {
+                this.character.moveLeft();
+            }
             this.draw();
             this.startLoop();
         });
@@ -75,5 +87,6 @@ class World {
         cancelAnimationFrame(this.frameId);
         this.frameId = null;
         this.character.stopAnimation();
+        disableKeyboard();
     }
 }

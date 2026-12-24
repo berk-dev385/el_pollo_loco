@@ -7,6 +7,8 @@ class MovableObject {
     image;
     imageCache = {};
     currentImage = 0;
+    otherDirection = false;
+
     /**
     * Starts loading images and stores them in the image cache.
     * @param {string[]} imagePaths - Paths to the images.
