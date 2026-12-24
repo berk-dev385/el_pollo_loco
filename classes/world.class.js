@@ -5,6 +5,10 @@ class World {
     level = createLevel1();
     keyboard = new Keyboard();
 
+    /** @type {number} Horizontal camera offset. */
+    cameraX = 0;
+
+
     /** @type {CanvasRenderingContext2D | null} */
     ctx;
 
@@ -23,12 +27,22 @@ class World {
     }
 
     /**
-     * Clears the canvas and draws the scene from back to front.
+     * Clears the canvas and applies the camera offset.
      * @returns {void}
      */
     draw() {
         this.ctx.clearRect(0, 0, this.ctx.canvas.width, this.ctx.canvas.height);
+        this.ctx.save();
+        this.ctx.translate(this.cameraX, 0);
+        this.drawScene();
+        this.ctx.restore();
+    }
 
+    /**
+     * Draws all scene objects from back to front.
+     * @returns {void}
+     */
+    drawScene() {
         this.level.backgroundObjects.forEach((background, index) => {
             this.drawObject(background);
 
@@ -74,6 +88,7 @@ class World {
             if (this.keyboard.left) {
                 this.character.moveLeft();
             }
+            this.cameraX = -this.character.x;
             this.draw();
             this.startLoop();
         });
