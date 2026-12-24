@@ -5,8 +5,12 @@ class World {
     level = createLevel1();
     keyboard = new Keyboard();
 
-    /** @type {number} Horizontal camera offset. */
+    /**
+     * Horizontal camera offset.
+     * @type {number}
+     */
     cameraX = 0;
+
 
 
     /** @type {CanvasRenderingContext2D | null} */
