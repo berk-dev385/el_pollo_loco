@@ -44,12 +44,20 @@ function startGame() {
 }
 
 /**
- * Activates a keyboard control when a key is pressed.
+ * Activates keyboard controls and triggers a jump on Space.
  * @param {KeyboardEvent} event - Keyboard press event.
  * @returns {void}
  */
 function handleKeyDown(event) {
     updateKeyState(event, true);
+
+    if (event.code === "Space") {
+        event.preventDefault();
+
+        if (!event.repeat) {
+            world.character.jump();
+        }
+    }
 }
 
 /**

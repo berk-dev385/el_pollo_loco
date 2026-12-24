@@ -46,6 +46,16 @@ class Character extends MovableObject {
     }
 
     /**
+     * Starts a jump when the character is on the ground.
+     * @returns {void}
+     */
+    jump() {
+        if (!this.isAboveGround()) {
+            this.speedY = 20;
+        }
+    }
+
+    /**
     * Starts the walking animation timer.
     * @returns {void}
     */
