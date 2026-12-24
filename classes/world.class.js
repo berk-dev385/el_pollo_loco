@@ -92,7 +92,7 @@ class World {
             if (this.keyboard.left && this.character.x > this.level.startX) {
                 this.character.moveLeft(this.level.startX);
             }
-            this.cameraX = -this.character.x;
+            this.cameraX = Math.min(0, 100 - this.character.x);
             this.draw();
             this.startLoop();
         });
