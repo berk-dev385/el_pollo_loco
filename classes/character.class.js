@@ -2,10 +2,12 @@
 class Character extends MovableObject {
     x = 50;
     y = 150;
+    groundY = 150;
     width = 150;
     height = 280;
     speed = 10;
     animationIntervalId = null;
+
     walkingImages = [
         "assets/img/2_character_pepe/2_walk/W-21.png",
         "assets/img/2_character_pepe/2_walk/W-22.png",

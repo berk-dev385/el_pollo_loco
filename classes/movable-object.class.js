@@ -8,6 +8,32 @@ class MovableObject {
     imageCache = {};
     currentImage = 0;
     otherDirection = false;
+    speedY = 0;
+    acceleration = 2.5;
+    groundY = Infinity;
+
+    /**
+     * Checks whether the object is above its ground level.
+     * @returns {boolean}
+     */
+    isAboveGround() {
+        return this.y < this.groundY;
+    }
+
+    /**
+     * Calculates one vertical movement step.
+     * @returns {void}
+     */
+    applyGravity() {
+        if (this.isAboveGround() || this.speedY > 0) {
+            this.y -= this.speedY;
+            this.speedY -= this.acceleration;
+            if (this.y >= this.groundY) {
+                this.y = this.groundY;
+                this.speedY = 0;
+            }
+        }
+    }
 
     /**
     * Starts loading images and stores them in the image cache.
