@@ -24,11 +24,12 @@ class Character extends MovableObject {
     }
 
     /**
-     * Moves the character to the right.
+     * Moves the character right within the level boundary.
+     * @param {number} maxX - Maximum allowed horizontal position.
      * @returns {void}
      */
-    moveRight() {
-        this.x += this.speed;
+    moveRight(maxX) {
+        this.x = Math.min(this.x + this.speed, maxX);
         this.otherDirection = false;
     }
 

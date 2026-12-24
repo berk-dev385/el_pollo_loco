@@ -11,7 +11,11 @@ class World {
      */
     cameraX = 0;
 
-
+    /**
+     * Horizontal distance between the character and the canvas edge while scrolling.
+     * @type {number}
+     */
+    cameraOffsetX = 100;
 
     /** @type {CanvasRenderingContext2D | null} */
     ctx;
@@ -80,19 +84,27 @@ class World {
     }
 
     /**
-     * Requests a frame that redraws the scene and schedules the next frame.
+     * Calculates the maximum horizontal character position.
+     * @returns {number} Maximum allowed character position.
+     */
+    getMaxCharacterX() {
+        return this.level.endX - this.ctx.canvas.width + this.cameraOffsetX;
+    }
+
+    /**
+     * Updates movement, camera position and scene rendering.
      * @returns {void}
      */
     startLoop() {
         this.frameId = requestAnimationFrame(() => {
             this.level.clouds.forEach((cloud) => cloud.moveLeft());
             if (this.keyboard.right) {
-                this.character.moveRight();
+                this.character.moveRight(this.getMaxCharacterX());
             }
             if (this.keyboard.left && this.character.x > this.level.startX) {
                 this.character.moveLeft(this.level.startX);
             }
-            this.cameraX = Math.min(0, 100 - this.character.x);
+            this.cameraX = Math.min(0, this.cameraOffsetX - this.character.x);
             this.draw();
             this.startLoop();
         });
