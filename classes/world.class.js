@@ -89,8 +89,8 @@ class World {
             if (this.keyboard.right) {
                 this.character.moveRight();
             }
-            if (this.keyboard.left) {
-                this.character.moveLeft();
+            if (this.keyboard.left && this.character.x > this.level.startX) {
+                this.character.moveLeft(this.level.startX);
             }
             this.cameraX = -this.character.x;
             this.draw();

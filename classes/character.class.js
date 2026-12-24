@@ -33,11 +33,12 @@ class Character extends MovableObject {
     }
 
     /**
-     * Moves the character to the left.
+     * Moves the character left within the level boundary.
+     * @param {number} minX - Minimum allowed horizontal position.
      * @returns {void}
      */
-    moveLeft() {
-        this.x -= this.speed;
+    moveLeft(minX) {
+        this.x = Math.max(this.x - this.speed, minX);
         this.otherDirection = true;
     }
 
