@@ -111,13 +111,14 @@ class World {
     }
 
     /**
-     * Cancels the most recently requested frame and clears its ID.
+     * Stops rendering, character animation, gravity and keyboard controls.
      * @returns {void}
      */
     stopLoop() {
         cancelAnimationFrame(this.frameId);
         this.frameId = null;
         this.character.stopAnimation();
+        this.character.stopGravity();
         disableKeyboard();
     }
 }

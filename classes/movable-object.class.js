@@ -11,6 +11,7 @@ class MovableObject {
     speedY = 0;
     acceleration = 2.5;
     groundY = Infinity;
+    gravityIntervalId = null;
 
     /**
      * Checks whether the object is above its ground level.
@@ -33,6 +34,29 @@ class MovableObject {
                 this.speedY = 0;
             }
         }
+    }
+
+    /**
+     * Starts the gravity timer at 25 steps per second.
+     * @returns {void}
+     */
+    startGravity() {
+        if (this.gravityIntervalId !== null) {
+            return;
+        }
+
+        this.gravityIntervalId = setInterval(() => {
+            this.applyGravity();
+        }, 1000 / 25);
+    }
+
+    /**
+     * Stops the gravity timer and resets its ID.
+     * @returns {void}
+     */
+    stopGravity() {
+        clearInterval(this.gravityIntervalId);
+        this.gravityIntervalId = null;
     }
 
     /**

@@ -28,7 +28,7 @@ gameObjects.forEach((object) => {
 });
 
 /**
- * Starts the rendering loop, keyboard controls and character animation.
+ * Starts rendering, keyboard controls, animation and gravity.
  * @returns {void}
  */
 function startGame() {
@@ -40,6 +40,7 @@ function startGame() {
     enableKeyboard();
     world.startLoop();
     world.character.startAnimation();
+    world.character.startGravity();
 }
 
 /**
