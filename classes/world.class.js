@@ -26,6 +26,9 @@ class World {
      */
     frameId = null;
 
+    /** @type {number | null} */
+    enemyAnimationIntervalId = null;
+
     /**
      * Gets the 2D drawing context for the scene.
      * @param {HTMLCanvasElement} canvas - Canvas that displays the game.
@@ -115,6 +118,7 @@ class World {
     startLoop() {
         this.frameId = requestAnimationFrame(() => {
             this.level.clouds.forEach((cloud) => cloud.moveLeft());
+            this.level.enemies.forEach((enemy) => enemy.moveLeft());
             this.moveCharacter();
             this.cameraX = Math.min(0, this.cameraOffsetX - this.character.x);
             this.draw();
@@ -123,14 +127,40 @@ class World {
     }
 
     /**
-     * Stops rendering, character animation, gravity and keyboard controls.
-     * @returns {void}
-     */
+    * Starts the walking animation for all enemies.
+    * @returns {void}
+    */
+    startEnemyAnimation() {
+        if (this.enemyAnimationIntervalId !== null) {
+            return;
+        }
+
+        this.enemyAnimationIntervalId = setInterval(() => {
+            this.level.enemies.forEach((enemy) => {
+                enemy.playAnimation(enemy.walkingImages);
+            });
+        }, 200);
+    }
+
+    /**
+    * Stops rendering, animations, gravity and keyboard controls.
+    * @returns {void}
+    */
     stopLoop() {
         cancelAnimationFrame(this.frameId);
         this.frameId = null;
         this.character.stopAnimation();
+        this.stopEnemyAnimation();
         this.character.stopGravity();
         disableKeyboard();
+    }
+
+    /**
+    * Stops the enemy animation timer and resets its ID.
+    * @returns {void}
+    */
+    stopEnemyAnimation() {
+        clearInterval(this.enemyAnimationIntervalId);
+        this.enemyAnimationIntervalId = null;
     }
 }

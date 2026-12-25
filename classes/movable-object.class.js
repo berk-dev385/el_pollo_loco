@@ -4,6 +4,7 @@ class MovableObject {
     y = 0;
     width = 0;
     height = 0;
+    speed = 0.15;
     image;
     imageCache = {};
     currentImage = 0;
@@ -12,6 +13,14 @@ class MovableObject {
     acceleration = 2.5;
     groundY = Infinity;
     gravityIntervalId = null;
+
+    /**
+    * Moves the object to the left using its current speed.
+    * @returns {void}
+    */
+    moveLeft() {
+        this.x -= this.speed;
+    }
 
     /**
      * Checks whether the object is above its ground level.

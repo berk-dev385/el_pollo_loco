@@ -40,6 +40,7 @@ function startGame() {
     enableKeyboard();
     world.startLoop();
     world.character.startAnimation();
+    world.startEnemyAnimation();
     world.character.startGravity();
 }
 
