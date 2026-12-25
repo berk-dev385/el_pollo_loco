@@ -92,18 +92,30 @@ class World {
     }
 
     /**
+     * Moves the character and updates its movement state.
+     * @returns {void}
+     */
+    moveCharacter() {
+        const previousX = this.character.x;
+
+        if (this.keyboard.right) {
+            this.character.moveRight(this.getMaxCharacterX());
+        }
+        if (this.keyboard.left && this.character.x > this.level.startX) {
+            this.character.moveLeft(this.level.startX);
+        }
+
+        this.character.isMoving = this.character.x !== previousX;
+    }
+
+    /**
      * Updates movement, camera position and scene rendering.
      * @returns {void}
      */
     startLoop() {
         this.frameId = requestAnimationFrame(() => {
             this.level.clouds.forEach((cloud) => cloud.moveLeft());
-            if (this.keyboard.right) {
-                this.character.moveRight(this.getMaxCharacterX());
-            }
-            if (this.keyboard.left && this.character.x > this.level.startX) {
-                this.character.moveLeft(this.level.startX);
-            }
+            this.moveCharacter();
             this.cameraX = Math.min(0, this.cameraOffsetX - this.character.x);
             this.draw();
             this.startLoop();

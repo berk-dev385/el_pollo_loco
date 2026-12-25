@@ -6,7 +6,36 @@ class Character extends MovableObject {
     width = 150;
     height = 280;
     speed = 10;
+    isMoving = false;
+    lastActivityTime = 0;
+    sleepDelay = 10000;
     animationIntervalId = null;
+
+    idleImages = [
+        "assets/img/2_character_pepe/1_idle/idle/I-1.png",
+        "assets/img/2_character_pepe/1_idle/idle/I-2.png",
+        "assets/img/2_character_pepe/1_idle/idle/I-3.png",
+        "assets/img/2_character_pepe/1_idle/idle/I-4.png",
+        "assets/img/2_character_pepe/1_idle/idle/I-5.png",
+        "assets/img/2_character_pepe/1_idle/idle/I-6.png",
+        "assets/img/2_character_pepe/1_idle/idle/I-7.png",
+        "assets/img/2_character_pepe/1_idle/idle/I-8.png",
+        "assets/img/2_character_pepe/1_idle/idle/I-9.png",
+        "assets/img/2_character_pepe/1_idle/idle/I-10.png"
+    ];
+
+    sleepingImages = [
+        "assets/img/2_character_pepe/1_idle/long_idle/I-11.png",
+        "assets/img/2_character_pepe/1_idle/long_idle/I-12.png",
+        "assets/img/2_character_pepe/1_idle/long_idle/I-13.png",
+        "assets/img/2_character_pepe/1_idle/long_idle/I-14.png",
+        "assets/img/2_character_pepe/1_idle/long_idle/I-15.png",
+        "assets/img/2_character_pepe/1_idle/long_idle/I-16.png",
+        "assets/img/2_character_pepe/1_idle/long_idle/I-17.png",
+        "assets/img/2_character_pepe/1_idle/long_idle/I-18.png",
+        "assets/img/2_character_pepe/1_idle/long_idle/I-19.png",
+        "assets/img/2_character_pepe/1_idle/long_idle/I-20.png"
+    ];
 
     walkingImages = [
         "assets/img/2_character_pepe/2_walk/W-21.png",
@@ -25,11 +54,13 @@ class Character extends MovableObject {
         "assets/img/2_character_pepe/3_jump/J-38.png"
     ];
 
-    /** Starts loading the first idle frame for Pepe. */
+    /** Loads the initial character image and all animation frames. */
     constructor() {
         super();
         this.image = new Image();
         this.image.src = "assets/img/2_character_pepe/1_idle/idle/I-1.png";
+        this.loadImages(this.idleImages);
+        this.loadImages(this.sleepingImages);
         this.loadImages(this.walkingImages);
         this.loadImages(this.jumpingImages);
     }
@@ -94,14 +125,29 @@ class Character extends MovableObject {
     }
 
     /**
-     * Chooses the animation based on ground contact.
-     * @returns {void}
-     */
+    * Checks whether the character has been inactive long enough to sleep.
+    * @returns {boolean}
+    */
+    isSleeping() {
+        const timePassed = Date.now() - this.lastActivityTime;
+        return timePassed >= this.sleepDelay;
+    }
+
+    /**
+    * Chooses the animation based on movement and inactivity.
+    * @returns {void}
+ */
     updateAnimation() {
         if (this.isAboveGround()) {
+            this.lastActivityTime = Date.now();
             this.playJumpAnimation();
-        } else {
+        } else if (this.isMoving) {
+            this.lastActivityTime = Date.now();
             this.playAnimation(this.walkingImages);
+        } else if (this.isSleeping()) {
+            this.playAnimation(this.sleepingImages);
+        } else {
+            this.playAnimation(this.idleImages);
         }
     }
 
@@ -113,6 +159,8 @@ class Character extends MovableObject {
         if (this.animationIntervalId !== null) {
             return;
         }
+
+        this.lastActivityTime = Date.now();
 
         this.animationIntervalId = setInterval(() => {
             this.updateAnimation();
