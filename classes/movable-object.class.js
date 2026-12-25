@@ -1,0 +1,91 @@
+/** Stores the position, size and image used to draw a scene object. */
+class MovableObject {
+    x = 0;
+    y = 0;
+    width = 0;
+    height = 0;
+    image;
+    imageCache = {};
+    currentImage = 0;
+    otherDirection = false;
+    speedY = 0;
+    acceleration = 2.5;
+    groundY = Infinity;
+    gravityIntervalId = null;
+
+    /**
+     * Checks whether the object is above its ground level.
+     * @returns {boolean}
+     */
+    isAboveGround() {
+        return this.y < this.groundY;
+    }
+
+    /**
+     * Calculates one vertical movement step.
+     * @returns {void}
+     */
+    applyGravity() {
+        if (this.isAboveGround() || this.speedY > 0) {
+            this.y -= this.speedY;
+            this.speedY -= this.acceleration;
+            if (this.y >= this.groundY) {
+                this.y = this.groundY;
+                this.speedY = 0;
+            }
+        }
+    }
+
+    /**
+     * Starts the gravity timer at 25 steps per second.
+     * @returns {void}
+     */
+    startGravity() {
+        if (this.gravityIntervalId !== null) {
+            return;
+        }
+
+        this.gravityIntervalId = setInterval(() => {
+            this.applyGravity();
+        }, 1000 / 25);
+    }
+
+    /**
+     * Stops the gravity timer and resets its ID.
+     * @returns {void}
+     */
+    stopGravity() {
+        clearInterval(this.gravityIntervalId);
+        this.gravityIntervalId = null;
+    }
+
+    /**
+    * Starts loading images and stores them in the image cache.
+    * @param {string[]} imagePaths - Paths to the images.
+    * @returns {void}
+    */
+    loadImages(imagePaths) {
+        imagePaths.forEach((path) => {
+            let img = new Image();
+            img.src = path;
+            this.imageCache[path] = img;
+        });
+    }
+
+    /**
+    * Selects the next loaded animation frame.
+    * @param {string[]} imagePaths - Ordered animation image paths.
+    * @returns {void}
+    */
+    playAnimation(imagePaths) {
+        let index = this.currentImage % imagePaths.length;
+        let path = imagePaths[index];
+        let img = this.imageCache[path];
+
+        if (img && img.complete && img.naturalWidth > 0) {
+            this.image = img;
+            this.currentImage++;
+        }
+    }
+
+}
