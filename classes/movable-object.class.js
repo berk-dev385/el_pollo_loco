@@ -36,23 +36,48 @@ class MovableObject {
     }
 
     /**
-     * Draws the collision hitbox using the object's offsets.
-     * @param {CanvasRenderingContext2D} ctx - Canvas drawing context.
-     * @returns {void}
+     * Calculates the effective hitbox in world coordinates.
+     * @returns {{x: number, y: number, width: number, height: number}}
      */
-    drawHitbox(ctx) {
+    getHitbox() {
         let x = this.x + this.offset.left;
         if (this.otherDirection) x = this.x + this.offset.right;
         const y = this.y + this.offset.top;
         const width = this.width - this.offset.left - this.offset.right;
         const height = this.height - this.offset.top - this.offset.bottom;
 
+        return { x, y, width, height };
+    }
+
+    /**
+     * Draws the collision hitbox using the object's offsets.
+     * @param {CanvasRenderingContext2D} ctx - Canvas drawing context.
+     * @returns {void}
+     */
+    drawHitbox(ctx) {
+        const hitbox = this.getHitbox();
+
         ctx.save();
         ctx.strokeStyle = "yellow";
         ctx.lineWidth = 2;
         ctx.setLineDash([6, 4]);
-        ctx.strokeRect(x, y, width, height);
+        ctx.strokeRect(hitbox.x, hitbox.y, hitbox.width, hitbox.height);
         ctx.restore();
+    }
+
+    /**
+     * Checks whether two hitboxes overlap.
+     * @param {MovableObject} otherObject - Object to check against.
+     * @returns {boolean} Whether the hitboxes overlap.
+     */
+    isColliding(otherObject) {
+        const a = this.getHitbox();
+        const b = otherObject.getHitbox();
+
+        return a.x + a.width > b.x &&
+            a.x < b.x + b.width &&
+            a.y + a.height > b.y &&
+            a.y < b.y + b.height;
     }
 
     /**
