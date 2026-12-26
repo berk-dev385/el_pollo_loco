@@ -14,6 +14,47 @@ class MovableObject {
     groundY = Infinity;
     gravityIntervalId = null;
 
+    offset = {
+        left: 0,
+        right: 0,
+        top: 0,
+        bottom: 0
+    };
+
+    /**
+     * Draws the image boundaries for collision debugging.
+     * @param {CanvasRenderingContext2D} ctx - Canvas drawing context.
+     * @returns {void}
+     */
+    drawFrame(ctx) {
+        ctx.save();
+        ctx.strokeStyle = "blue";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(this.x, this.y, this.width, this.height);
+        ctx.restore();
+        this.drawHitbox(ctx);
+    }
+
+    /**
+     * Draws the collision hitbox using the object's offsets.
+     * @param {CanvasRenderingContext2D} ctx - Canvas drawing context.
+     * @returns {void}
+     */
+    drawHitbox(ctx) {
+        let x = this.x + this.offset.left;
+        if (this.otherDirection) x = this.x + this.offset.right;
+        const y = this.y + this.offset.top;
+        const width = this.width - this.offset.left - this.offset.right;
+        const height = this.height - this.offset.top - this.offset.bottom;
+
+        ctx.save();
+        ctx.strokeStyle = "yellow";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        ctx.strokeRect(x, y, width, height);
+        ctx.restore();
+    }
+
     /**
     * Moves the object to the left using its current speed.
     * @returns {void}

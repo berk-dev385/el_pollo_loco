@@ -4,6 +4,14 @@ class SmallChicken extends MovableObject {
     y = 380;
     width = 50;
     height = 50;
+
+    offset = {
+        left: 6,
+        right: 6,
+        top: 4,
+        bottom: 5
+    };
+
     speed = 0.9;
 
     walkingImages = [

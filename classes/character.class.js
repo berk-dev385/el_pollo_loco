@@ -5,6 +5,14 @@ class Character extends MovableObject {
     groundY = 150;
     width = 150;
     height = 280;
+
+    offset = {
+        left: 29,
+        right: 44,
+        top: 113,
+        bottom: 13
+    };
+
     speed = 10;
     isMoving = false;
     lastActivityTime = 0;

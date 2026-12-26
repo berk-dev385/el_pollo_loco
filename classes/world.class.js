@@ -64,6 +64,8 @@ class World {
 
         this.drawObject(this.character);
         this.level.enemies.forEach((enemy) => this.drawObject(enemy));
+        this.character.drawFrame(this.ctx);
+        this.level.enemies.forEach((enemy) => enemy.drawFrame(this.ctx));
     }
 
     /**
