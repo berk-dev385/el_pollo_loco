@@ -9,6 +9,7 @@ class MovableObject {
     imageCache = {};
     currentImage = 0;
     otherDirection = false;
+    previousY = null;
     speedY = 0;
     acceleration = 2.5;
     groundY = Infinity;
@@ -81,6 +82,20 @@ class MovableObject {
     }
 
     /**
+     * Checks whether the object lands on another object from above.
+     * @param {MovableObject} otherObject - Object to land on.
+     * @returns {boolean} Whether the object lands on the other object.
+     */
+    isLandingOn(otherObject) {
+        if (this.previousY === null || this.y <= this.previousY) return false;
+
+        const previousBottom = this.previousY + this.height - this.offset.bottom;
+        const enemyTop = otherObject.getHitbox().y;
+
+        return previousBottom <= enemyTop && this.isColliding(otherObject);
+    }
+
+    /**
     * Moves the object to the left using its current speed.
     * @returns {void}
     */
@@ -100,7 +115,9 @@ class MovableObject {
      * Calculates one vertical movement step.
      * @returns {void}
      */
+
     applyGravity() {
+        this.previousY = this.y;
         if (this.isAboveGround() || this.speedY > 0) {
             this.y -= this.speedY;
             this.speedY -= this.acceleration;
