@@ -15,6 +15,7 @@ class MovableObject {
     groundY = Infinity;
     gravityIntervalId = null;
     energy = 100;
+    lastHit = 0;
 
     offset = {
         left: 0,
@@ -97,7 +98,7 @@ class MovableObject {
     }
 
     /**
-    * Reduces energy by five without dropping below zero.
+    * Reduces energy by five and records the time of a surviving hit.
     * @returns {void}
     */
     hit() {
@@ -105,6 +106,9 @@ class MovableObject {
 
         if (this.energy < 0) {
             this.energy = 0;
+        }
+        if (!this.isDead()) {
+            this.lastHit = new Date().getTime();
         }
     }
 
