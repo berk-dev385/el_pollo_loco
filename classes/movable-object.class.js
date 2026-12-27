@@ -14,6 +14,7 @@ class MovableObject {
     acceleration = 2.5;
     groundY = Infinity;
     gravityIntervalId = null;
+    energy = 100;
 
     offset = {
         left: 0,
@@ -93,6 +94,26 @@ class MovableObject {
         const enemyTop = otherObject.getHitbox().y;
 
         return previousBottom <= enemyTop && this.isColliding(otherObject);
+    }
+
+    /**
+    * Reduces energy by five without dropping below zero.
+    * @returns {void}
+    */
+    hit() {
+        this.energy -= 5;
+
+        if (this.energy < 0) {
+            this.energy = 0;
+        }
+    }
+
+    /**
+     * Checks whether the object has no energy left.
+     * @returns {boolean} True if energy is zero.
+     */
+    isDead() {
+        return this.energy === 0;
     }
 
     /**
