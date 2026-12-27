@@ -41,7 +41,7 @@ function startGame() {
     world.startLoop();
     world.character.startAnimation();
     world.startEnemyAnimation();
-    world.character.startGravity();
+    world.character.startGravity(() => world.checkEnemyLandings());
 }
 
 /**

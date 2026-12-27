@@ -130,15 +130,17 @@ class MovableObject {
 
     /**
      * Starts the gravity timer at 25 steps per second.
+     * @param {Function} onGravityStep - Runs after each gravity step.
      * @returns {void}
      */
-    startGravity() {
+    startGravity(onGravityStep) {
         if (this.gravityIntervalId !== null) {
             return;
         }
 
         this.gravityIntervalId = setInterval(() => {
             this.applyGravity();
+            onGravityStep();
         }, 1000 / 25);
     }
 

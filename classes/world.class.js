@@ -114,6 +114,20 @@ class World {
     }
 
     /**
+    * Removes enemies that the character lands on.
+    * @returns {void}
+    */
+    checkEnemyLandings() {
+        const enemies = this.level.enemies;
+
+        for (let i = enemies.length - 1; i >= 0; i--) {
+            if (this.character.isLandingOn(enemies[i])) {
+                enemies.splice(i, 1);
+            }
+        }
+    }
+
+    /**
      * Updates movement, camera position and scene rendering.
      * @returns {void}
      */
