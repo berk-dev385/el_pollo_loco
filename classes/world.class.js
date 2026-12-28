@@ -101,15 +101,17 @@ class World {
      * @returns {void}
      */
     moveCharacter() {
+        if (this.character.isDead()) {
+            this.character.isMoving = false;
+            return;
+        }
         const previousX = this.character.x;
-
         if (this.keyboard.right) {
             this.character.moveRight(this.getMaxCharacterX());
         }
         if (this.keyboard.left && this.character.x > this.level.startX) {
             this.character.moveLeft(this.level.startX);
         }
-
         this.character.isMoving = this.character.x !== previousX;
     }
 
@@ -120,7 +122,7 @@ class World {
     checkEnemyLandings() {
         const enemies = this.level.enemies;
 
-        for (let i = enemies.length - 1; i >= 0; i--) {
+        for (let i = enemies.length - 1; i >= 0 && !this.character.isDead(); i--) {
             if (this.character.isLandingOn(enemies[i])) {
                 enemies.splice(i, 1);
             } else if (this.character.isColliding(enemies[i])) {

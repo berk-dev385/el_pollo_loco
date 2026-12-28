@@ -98,7 +98,7 @@ class Character extends MovableObject {
      * @returns {void}
      */
     jump() {
-        if (!this.isAboveGround()) {
+        if (!this.isDead() && !this.isAboveGround()) {
             this.speedY = 20;
         }
     }
