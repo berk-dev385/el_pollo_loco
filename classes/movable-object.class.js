@@ -98,10 +98,13 @@ class MovableObject {
     }
 
     /**
-    * Reduces energy by five and records the time of a surviving hit.
+    * Applies five damage unless the object is still hurt.
     * @returns {void}
     */
     hit() {
+        if (this.isHurt()) {
+            return;
+        }
         this.energy -= 5;
 
         if (this.energy < 0) {
