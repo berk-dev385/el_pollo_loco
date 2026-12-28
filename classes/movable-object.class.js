@@ -121,6 +121,16 @@ class MovableObject {
     }
 
     /**
+     * Checks whether the last hit occurred less than 1.5 seconds ago.
+     * @returns {boolean} True if the object is still hurt.
+     */
+    isHurt() {
+        const now = new Date().getTime();
+        const timePassed = (now - this.lastHit) / 1000;
+        return this.lastHit > 0 && timePassed < 1.5;
+    }
+
+    /**
     * Moves the object to the left using its current speed.
     * @returns {void}
     */
