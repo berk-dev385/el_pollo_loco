@@ -72,6 +72,12 @@ class Character extends MovableObject {
         "assets/img/2_character_pepe/5_dead/D-57.png"
     ];
 
+    hurtImages = [
+        "assets/img/2_character_pepe/4_hurt/H-41.png",
+        "assets/img/2_character_pepe/4_hurt/H-42.png",
+        "assets/img/2_character_pepe/4_hurt/H-43.png"
+    ];
+
     /** Loads the initial character image and all animation frames. */
     constructor() {
         super();
@@ -82,6 +88,7 @@ class Character extends MovableObject {
         this.loadImages(this.walkingImages);
         this.loadImages(this.jumpingImages);
         this.loadImages(this.deadImages);
+        this.loadImages(this.hurtImages);
     }
 
     /**
@@ -159,13 +166,25 @@ class Character extends MovableObject {
     updateAnimation() {
         if (this.isDead()) {
             this.playAnimation(this.deadImages);
+        } else if (this.isHurt()) {
+            this.playAnimation(this.hurtImages);
         } else if (this.isAboveGround()) {
             this.lastActivityTime = Date.now();
             this.playJumpAnimation();
         } else if (this.isMoving) {
             this.lastActivityTime = Date.now();
             this.playAnimation(this.walkingImages);
-        } else if (this.isSleeping()) {
+        } else {
+            this.playIdleAnimation();
+        }
+    }
+
+    /**
+     * Selects the idle or sleeping animation.
+     * @returns {void}
+     */
+    playIdleAnimation() {
+        if (this.isSleeping()) {
             this.playAnimation(this.sleepingImages);
         } else {
             this.playAnimation(this.idleImages);
