@@ -114,7 +114,7 @@ class World {
     }
 
     /**
-    * Removes enemies that the character lands on.
+    * Removes stomped enemies and applies damage on other collisions.
     * @returns {void}
     */
     checkEnemyLandings() {
@@ -123,6 +123,8 @@ class World {
         for (let i = enemies.length - 1; i >= 0; i--) {
             if (this.character.isLandingOn(enemies[i])) {
                 enemies.splice(i, 1);
+            } else if (this.character.isColliding(enemies[i])) {
+                this.character.hit();
             }
         }
     }
