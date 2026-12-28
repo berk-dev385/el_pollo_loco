@@ -62,6 +62,16 @@ class Character extends MovableObject {
         "assets/img/2_character_pepe/3_jump/J-38.png"
     ];
 
+    deadImages = [
+        "assets/img/2_character_pepe/5_dead/D-51.png",
+        "assets/img/2_character_pepe/5_dead/D-52.png",
+        "assets/img/2_character_pepe/5_dead/D-53.png",
+        "assets/img/2_character_pepe/5_dead/D-54.png",
+        "assets/img/2_character_pepe/5_dead/D-55.png",
+        "assets/img/2_character_pepe/5_dead/D-56.png",
+        "assets/img/2_character_pepe/5_dead/D-57.png"
+    ];
+
     /** Loads the initial character image and all animation frames. */
     constructor() {
         super();
@@ -71,6 +81,7 @@ class Character extends MovableObject {
         this.loadImages(this.sleepingImages);
         this.loadImages(this.walkingImages);
         this.loadImages(this.jumpingImages);
+        this.loadImages(this.deadImages);
     }
 
     /**
@@ -146,7 +157,9 @@ class Character extends MovableObject {
     * @returns {void}
  */
     updateAnimation() {
-        if (this.isAboveGround()) {
+        if (this.isDead()) {
+            this.playAnimation(this.deadImages);
+        } else if (this.isAboveGround()) {
             this.lastActivityTime = Date.now();
             this.playJumpAnimation();
         } else if (this.isMoving) {
