@@ -1,12 +1,7 @@
-/** Stores the position, size and image used to draw a scene object. */
-class MovableObject {
-    x = 0;
-    y = 0;
-    width = 0;
-    height = 0;
+/** Represents a drawable object with movement and collision logic. */
+class MovableObject extends DrawableObject {
+
     speed = 0.15;
-    image;
-    imageCache = {};
     currentImage = 0;
     otherDirection = false;
     previousY = null;
@@ -189,19 +184,6 @@ class MovableObject {
     stopGravity() {
         clearInterval(this.gravityIntervalId);
         this.gravityIntervalId = null;
-    }
-
-    /**
-    * Starts loading images and stores them in the image cache.
-    * @param {string[]} imagePaths - Paths to the images.
-    * @returns {void}
-    */
-    loadImages(imagePaths) {
-        imagePaths.forEach((path) => {
-            let img = new Image();
-            img.src = path;
-            this.imageCache[path] = img;
-        });
     }
 
     /**
