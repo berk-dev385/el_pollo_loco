@@ -5,10 +5,25 @@ class Chicken extends MovableObject {
     width = 80;
     height = 80;
 
-    /** Starts loading the first walking frame for the chicken. */
+    offset = {
+        left: 2,
+        right: 2,
+        top: 5,
+        bottom: 8
+    };
+
+    speed = 0.75;
+
+    walkingImages = [
+        "assets/img/3_enemies_chicken/chicken_normal/1_walk/1_w.png",
+        "assets/img/3_enemies_chicken/chicken_normal/1_walk/2_w.png",
+        "assets/img/3_enemies_chicken/chicken_normal/1_walk/3_w.png"
+    ];
+
+    /** Loads the walking images and selects the first frame. */
     constructor() {
         super();
-        this.image = new Image();
-        this.image.src = "assets/img/3_enemies_chicken/chicken_normal/1_walk/1_w.png";
+        this.loadImages(this.walkingImages);
+        this.image = this.imageCache[this.walkingImages[0]];
     }
 }

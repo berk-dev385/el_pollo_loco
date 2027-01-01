@@ -4,7 +4,7 @@
  */
 function createLevel1() {
     return new Level(
-        [new Chicken()],
+        [new Chicken(), new SmallChicken()],
         [new Cloud()],
         createBackgroundObjects()
     );

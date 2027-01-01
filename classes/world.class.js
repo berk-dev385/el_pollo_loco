@@ -4,6 +4,7 @@ class World {
     character = new Character();
     level = createLevel1();
     keyboard = new Keyboard();
+    statusBar = new StatusBar();
 
     /**
      * Horizontal camera offset.
@@ -26,6 +27,9 @@ class World {
      */
     frameId = null;
 
+    /** @type {number | null} */
+    enemyAnimationIntervalId = null;
+
     /**
      * Gets the 2D drawing context for the scene.
      * @param {HTMLCanvasElement} canvas - Canvas that displays the game.
@@ -44,6 +48,7 @@ class World {
         this.ctx.translate(this.cameraX, 0);
         this.drawScene();
         this.ctx.restore();
+        this.drawObject(this.statusBar);
     }
 
     /**
@@ -61,11 +66,13 @@ class World {
 
         this.drawObject(this.character);
         this.level.enemies.forEach((enemy) => this.drawObject(enemy));
+        this.character.drawFrame(this.ctx);
+        this.level.enemies.forEach((enemy) => enemy.drawFrame(this.ctx));
     }
 
     /**
      * Draws an object in its current direction.
-     * @param {MovableObject} object - Scene object to draw.
+     * @param {DrawableObject} object - Object to draw on the canvas.
      * @returns {void}
      */
     drawObject(object) {
@@ -96,16 +103,35 @@ class World {
      * @returns {void}
      */
     moveCharacter() {
+        if (this.character.isDead()) {
+            this.character.isMoving = false;
+            return;
+        }
         const previousX = this.character.x;
-
         if (this.keyboard.right) {
             this.character.moveRight(this.getMaxCharacterX());
         }
         if (this.keyboard.left && this.character.x > this.level.startX) {
             this.character.moveLeft(this.level.startX);
         }
-
         this.character.isMoving = this.character.x !== previousX;
+    }
+
+    /**
+    * Removes stomped enemies and applies damage on other collisions.
+    * @returns {void}
+    */
+    checkEnemyLandings() {
+        const enemies = this.level.enemies;
+
+        for (let i = enemies.length - 1; i >= 0 && !this.character.isDead(); i--) {
+            if (this.character.isLandingOn(enemies[i])) {
+                enemies.splice(i, 1);
+            } else if (this.character.isColliding(enemies[i])) {
+                this.character.hit();
+                this.statusBar.setPercentage(this.character.energy);
+            }
+        }
     }
 
     /**
@@ -115,6 +141,7 @@ class World {
     startLoop() {
         this.frameId = requestAnimationFrame(() => {
             this.level.clouds.forEach((cloud) => cloud.moveLeft());
+            this.level.enemies.forEach((enemy) => enemy.moveLeft());
             this.moveCharacter();
             this.cameraX = Math.min(0, this.cameraOffsetX - this.character.x);
             this.draw();
@@ -123,14 +150,40 @@ class World {
     }
 
     /**
-     * Stops rendering, character animation, gravity and keyboard controls.
-     * @returns {void}
-     */
+    * Starts the walking animation for all enemies.
+    * @returns {void}
+    */
+    startEnemyAnimation() {
+        if (this.enemyAnimationIntervalId !== null) {
+            return;
+        }
+
+        this.enemyAnimationIntervalId = setInterval(() => {
+            this.level.enemies.forEach((enemy) => {
+                enemy.playAnimation(enemy.walkingImages);
+            });
+        }, 200);
+    }
+
+    /**
+    * Stops rendering, animations, gravity and keyboard controls.
+    * @returns {void}
+    */
     stopLoop() {
         cancelAnimationFrame(this.frameId);
         this.frameId = null;
         this.character.stopAnimation();
+        this.stopEnemyAnimation();
         this.character.stopGravity();
         disableKeyboard();
+    }
+
+    /**
+    * Stops the enemy animation timer and resets its ID.
+    * @returns {void}
+    */
+    stopEnemyAnimation() {
+        clearInterval(this.enemyAnimationIntervalId);
+        this.enemyAnimationIntervalId = null;
     }
 }

@@ -1,0 +1,8 @@
+{
+  "name": "el-pollo-loco",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "docs": "npx -y jsdoc@4.0.5 -d docs classes scripts"
+  }
+}

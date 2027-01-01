@@ -5,6 +5,14 @@ class Character extends MovableObject {
     groundY = 150;
     width = 150;
     height = 280;
+
+    offset = {
+        left: 29,
+        right: 44,
+        top: 113,
+        bottom: 13
+    };
+
     speed = 10;
     isMoving = false;
     lastActivityTime = 0;
@@ -54,6 +62,22 @@ class Character extends MovableObject {
         "assets/img/2_character_pepe/3_jump/J-38.png"
     ];
 
+    deadImages = [
+        "assets/img/2_character_pepe/5_dead/D-51.png",
+        "assets/img/2_character_pepe/5_dead/D-52.png",
+        "assets/img/2_character_pepe/5_dead/D-53.png",
+        "assets/img/2_character_pepe/5_dead/D-54.png",
+        "assets/img/2_character_pepe/5_dead/D-55.png",
+        "assets/img/2_character_pepe/5_dead/D-56.png",
+        "assets/img/2_character_pepe/5_dead/D-57.png"
+    ];
+
+    hurtImages = [
+        "assets/img/2_character_pepe/4_hurt/H-41.png",
+        "assets/img/2_character_pepe/4_hurt/H-42.png",
+        "assets/img/2_character_pepe/4_hurt/H-43.png"
+    ];
+
     /** Loads the initial character image and all animation frames. */
     constructor() {
         super();
@@ -63,6 +87,8 @@ class Character extends MovableObject {
         this.loadImages(this.sleepingImages);
         this.loadImages(this.walkingImages);
         this.loadImages(this.jumpingImages);
+        this.loadImages(this.deadImages);
+        this.loadImages(this.hurtImages);
     }
 
     /**
@@ -90,7 +116,7 @@ class Character extends MovableObject {
      * @returns {void}
      */
     jump() {
-        if (!this.isAboveGround()) {
+        if (!this.isDead() && !this.isAboveGround()) {
             this.speedY = 20;
         }
     }
@@ -138,13 +164,27 @@ class Character extends MovableObject {
     * @returns {void}
  */
     updateAnimation() {
-        if (this.isAboveGround()) {
+        if (this.isDead()) {
+            this.playAnimation(this.deadImages);
+        } else if (this.isHurt()) {
+            this.playAnimation(this.hurtImages);
+        } else if (this.isAboveGround()) {
             this.lastActivityTime = Date.now();
             this.playJumpAnimation();
         } else if (this.isMoving) {
             this.lastActivityTime = Date.now();
             this.playAnimation(this.walkingImages);
-        } else if (this.isSleeping()) {
+        } else {
+            this.playIdleAnimation();
+        }
+    }
+
+    /**
+     * Selects the idle or sleeping animation.
+     * @returns {void}
+     */
+    playIdleAnimation() {
+        if (this.isSleeping()) {
             this.playAnimation(this.sleepingImages);
         } else {
             this.playAnimation(this.idleImages);

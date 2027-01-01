@@ -40,7 +40,8 @@ function startGame() {
     enableKeyboard();
     world.startLoop();
     world.character.startAnimation();
-    world.character.startGravity();
+    world.startEnemyAnimation();
+    world.character.startGravity(() => world.checkEnemyLandings());
 }
 
 /**
