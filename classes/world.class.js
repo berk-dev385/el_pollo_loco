@@ -4,6 +4,7 @@ class World {
     character = new Character();
     level = createLevel1();
     keyboard = new Keyboard();
+    statusBar = new StatusBar();
 
     /**
      * Horizontal camera offset.
@@ -47,6 +48,7 @@ class World {
         this.ctx.translate(this.cameraX, 0);
         this.drawScene();
         this.ctx.restore();
+        this.drawObject(this.statusBar);
     }
 
     /**
@@ -70,7 +72,7 @@ class World {
 
     /**
      * Draws an object in its current direction.
-     * @param {MovableObject} object - Scene object to draw.
+     * @param {DrawableObject} object - Object to draw on the canvas.
      * @returns {void}
      */
     drawObject(object) {
@@ -127,6 +129,7 @@ class World {
                 enemies.splice(i, 1);
             } else if (this.character.isColliding(enemies[i])) {
                 this.character.hit();
+                this.statusBar.setPercentage(this.character.energy);
             }
         }
     }
