@@ -7,6 +7,8 @@ class Level {
     startX;
     endX;
     backgroundObjects;
+    coins = [];
+    bottles = [];
 
     /**
      * Creates a level with its game objects and horizontal boundaries.
